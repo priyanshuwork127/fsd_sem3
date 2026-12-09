@@ -2,7 +2,7 @@ const EventEmitter=require('events');
 const emitter=new EventEmitter();
 
 emitter.on("Login",(name)=>{
-    console.log(`Welcoming ${name}`);
+    console.log(`Welcome ${name},\nsubmit assignment in pdf format`);
 })
 emitter.on("assignment",()=>{
     console.log("Assignment submitted");
