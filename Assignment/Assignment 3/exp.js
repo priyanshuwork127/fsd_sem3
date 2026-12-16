@@ -7,9 +7,17 @@ const PORT = 3000;
 
 const frontendPath = __dirname;
 
+app.use((req, res, next) => {
+    console.log("Middleware executed");
+    console.log("Method:", req.method);
+    console.log("URL:", req.url);
+
+    next();
+});
+
 app.use(express.static(frontendPath));
 
-app.get(['/', '/home'], (req, res) => {
+app.get('/', (req, res) => {
     res.sendFile(path.join(frontendPath, 'home.html'));
 });
 
